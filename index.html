@@ -1,88 +1,271 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Різдвяний детектив: вгадай країну</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Різдвяна історія нашої команди — анкета</title>
+<meta name="description" content="Коротка анкета до новорічної гри: з твоїх відповідей ми складемо питання про команду.">
+<meta property="og:title" content="Різдвяна історія нашої команди 🎄">
+<meta property="og:description" content="Заповни анкету: головні герої новорічної гри — ми самі ✨">
+<meta property="og:image" content="bg.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{
+  --night:#0d1426; --wine:#5a1020; --red:#b3263a; --gold:#ffd27a; --gold2:#f3b24a;
+  --cream:#fff6e6; --soft:#e9dcc6; --muted:#b9ab95; --glass:rgba(16,10,18,.62); --line:rgba(255,210,122,.28);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Unbounded',sans-serif;background:radial-gradient(ellipse at top,#16306b 0%,#0a1638 55%,#050b20 100%);color:#fff;min-height:100vh;overflow:hidden}
-#snow,#conf{position:fixed;inset:0;pointer-events:none}
-#conf{z-index:20}
-.wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:36px 40px;height:100vh;display:flex;flex-direction:column}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:#ffd66b}
-.badge{background:rgba(255,214,107,.12);border:2px solid #ffd66b;border-radius:40px;padding:8px 22px}
-.bar{height:12px;background:rgba(255,255,255,.12);border-radius:8px;margin:22px 0 26px;overflow:hidden}
-.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3ddc84,#ffd66b,#e5383b);border-radius:8px;transition:width .2s linear}
-h1{font-size:54px;font-weight:800;text-align:center;line-height:1.15}
-h1 span{color:#ffd66b}
-.sub{text-align:center;font-size:22px;opacity:.8;margin-top:18px}
-.hints{display:flex;flex-direction:column;gap:14px;min-height:230px}
-.hint{background:rgba(255,255,255,.08);border-left:6px solid #e5383b;border-radius:14px;padding:16px 22px;font-size:23px;line-height:1.4;animation:in .5s ease}
-.hint b{color:#ffd66b}
-.row{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
-.pts{font-size:19px;color:#ffd66b}
-button{font-family:inherit;cursor:pointer;border:none;border-radius:18px;color:#fff;transition:transform .15s,background .3s}
-button:hover{transform:translateY(-3px)}
-.more{background:#e5383b;padding:14px 26px;font-size:18px;font-weight:600}
-.more:disabled{opacity:.35;transform:none;cursor:default}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.opt{background:#1d3a85;border:3px solid #3d5fb8;padding:22px;font-size:26px;font-weight:600}
-.opt.ok{background:#1f9d55;border-color:#3ddc84;animation:glow 1s ease infinite alternate}
-.opt.bad{background:#a4161a;border-color:#e5383b;animation:shake .5s}
-.opt:disabled{cursor:default}
-.fact{margin-top:18px;background:rgba(255,214,107,.12);border:2px solid #ffd66b;border-radius:16px;padding:16px 22px;font-size:20px;line-height:1.45;animation:in .5s ease;display:flex;gap:20px;align-items:center;justify-content:space-between}
-.next,.go{background:#ffd66b;color:#0a1638;padding:16px 30px;font-size:20px;font-weight:800;white-space:nowrap}
-.center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;text-align:center}
-.big{font-size:120px;font-weight:800;color:#ffd66b;line-height:1}
-.rank{font-size:44px;font-weight:800}
-.tree{font-size:90px}
-@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
-@keyframes glow{from{box-shadow:0 0 0 #3ddc84}to{box-shadow:0 0 30px #3ddc84}}
-</style></head><body>
-<canvas id="snow"></canvas><canvas id="conf"></canvas>
-<div class="wrap" id="app"></div>
+html,body{min-height:100%}
+body{font-family:'Unbounded',system-ui,sans-serif;color:var(--cream);background:var(--night);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(ellipse at 50% 120%,rgba(243,178,74,.25),transparent 60%),
+             linear-gradient(180deg,rgba(8,10,24,.55),rgba(30,6,14,.82)),
+             url('bg.jpg') center/cover no-repeat,
+             linear-gradient(160deg,#0d1426,#3a0d1a 60%,#5a1020)}
+@media (max-width:560px){.bg{background:radial-gradient(ellipse at 50% 120%,rgba(243,178,74,.25),transparent 60%),
+  linear-gradient(180deg,rgba(8,10,24,.55),rgba(30,6,14,.82)),url('bg-mobile.jpg') center/cover no-repeat,
+  url('bg.jpg') center/cover no-repeat,linear-gradient(160deg,#0d1426,#3a0d1a 60%,#5a1020)}}
+#snow{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.steps{display:flex;gap:8px}
+.dot{flex:none;width:38px;height:38px;line-height:1;border-radius:50%;display:grid;place-items:center;font-size:17px;border:1.5px solid var(--line);
+  background:rgba(0,0,0,.25);transition:.35s;opacity:.55}
+.dot.on{opacity:1;border-color:var(--gold);background:rgba(255,210,122,.16);box-shadow:0 0 18px rgba(255,210,122,.35)}
+.dot.past{opacity:1;border-color:var(--gold2);background:var(--gold2)}
+.card{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);
+  border-radius:28px;padding:34px 30px;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1.5px solid var(--gold);
+  border-radius:99px;padding:7px 14px;margin-bottom:18px;font-weight:600}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;font-weight:800;margin-bottom:16px}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font-size:clamp(22px,4.2vw,32px);font-weight:700;margin-bottom:8px}
+.lead{font-size:15px;line-height:1.65;color:var(--soft);font-weight:300}
+.lead b{color:var(--cream);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.fact{font-size:12px;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--soft)}
+.q{margin-top:24px}
+.q label{display:block;font-size:14px;font-weight:600;line-height:1.45;margin-bottom:6px}
+.q label i{font-style:normal;color:var(--gold)}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px;font-weight:300}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:15px;font-weight:400;color:var(--cream);
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;outline:none;transition:.2s}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:rgba(233,220,198,.38)}
+input:focus,textarea:focus{border-color:var(--gold);background:rgba(255,210,122,.07);box-shadow:0 0 0 4px rgba(255,210,122,.12)}
+.bad{border-color:#ff7a7a!important;box-shadow:0 0 0 4px rgba(255,122,122,.15)!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;color:var(--cream);background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);
+  border-radius:99px;padding:10px 16px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:#3a0d1a;border-color:var(--gold);font-weight:600}
+.drop{display:flex;align-items:center;gap:16px;border:1.5px dashed var(--line);border-radius:18px;padding:16px;cursor:pointer;transition:.2s}
+.drop:hover{border-color:var(--gold);background:rgba(255,210,122,.05)}
+.drop img{width:74px;height:74px;object-fit:cover;border-radius:14px;display:none}
+.drop .ico{width:74px;height:74px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:rgba(255,255,255,.06);flex:none}
+.drop span{font-size:13px;color:var(--soft);line-height:1.5}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px}
+.btn{font:inherit;font-size:15px;font-weight:700;border:none;border-radius:99px;padding:16px 30px;cursor:pointer;transition:.2s;color:#3a0d1a;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 10px 30px rgba(243,178,74,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(243,178,74,.5)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.ghost{font:inherit;font-size:13px;color:var(--soft);background:none;border:none;cursor:pointer;padding:10px 4px}
+.ghost:hover{color:var(--gold)}
+.err{color:#ffb3b3;font-size:13px;margin-top:14px;min-height:18px;text-align:right}
+.done{text-align:center;padding:48px 30px}
+.done .big{font-size:64px;margin-bottom:12px}
+footer{margin-top:auto;padding-top:30px;text-align:center;font-size:11px;color:var(--muted);letter-spacing:.06em}
+.hide{display:none}
+@media (max-width:560px){.card{padding:26px 20px;border-radius:24px}.dot{width:32px;height:32px;font-size:14px}.brand{font-size:10px}
+  .nav{flex-direction:column-reverse;align-items:stretch}.btn{width:100%}.err{text-align:center}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}.card{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <header>
+    <div class="brand">Різдвяна історія</div>
+    <div class="steps" id="dots"></div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>Online & Offline Care team • Core</footer>
+</div>
+
 <script>
-// Раунди: 3 підказки, 4 варіанти, правильна відповідь і факт
-const R=[
-{a:"Японія",o:["Китай","Японія","Корея","Таїланд"],h:["На Різдво тут стоять у чергах за смаженою куркою.","Звичка з'явилася після рекламної кампанії 1974 року «Kentucky for Christmas».","Це країна сакури й Токіо."],f:"Святкове відерце курки замовляють за кілька тижнів наперед. Ось так реклама стала традицією."},
-{a:"Норвегія",o:["Данія","Фінляндія","Норвегія","Ісландія"],h:["У Святвечір тут ховають усі мітли в домі.","За старим повір'ям, цієї ночі вилітають відьми й шукають, на чому літати.","Країна фіордів, столиця Осло."],f:"Деякі родини ще й виходять надвір і стріляють з рушниці, щоб налякати духів."},
-{a:"Ісландія",o:["Ірландія","Ісландія","Естонія","Шотландія"],h:["У Святвечір тут дарують одне одному книжки й читають до ночі.","Традицію називають «Йоласокафлод» — «різдвяна книжкова повінь».","Замість одного Санти тут 13 Йольських хлопців."],f:"Більшість нових книжок у країні виходить саме восени, щоб встигнути до Різдва."},
-{a:"Мексика",o:["Іспанія","Аргентина","Мексика","Перу"],h:["Тут 9 вечорів поспіль, з 16 по 24 грудня, ходять процесіями від дому до дому.","Свято називається Las Posadas, а діти розбивають піньяти із солодощами.","Батьківщина тако і текіли."],f:"Класична піньята має форму зірки із сімома променями — по одному на кожен смертний гріх."},
-{a:"Італія",o:["Італія","Греція","Португалія","Франція"],h:["Подарунки тут приносить добра відьма на мітлі.","Її звуть Бефана, і вона приходить у ніч на 6 січня.","Неслухняним дітям дістається шматок вугілля. Країна піци й пасти."],f:"Зараз «вугілля» для неслухняних — це чорна цукерка, тож засмучуватись не доводиться."},
-{a:"Австралія",o:["Нова Зеландія","Бразилія","ПАР","Австралія"],h:["Тут Різдво припадає на літо, а свято зустрічають на пляжі з барбекю.","Санту часто малюють на серфі, а не в санях.","Тисячі людей святкують на пляжі Бонді в Сіднеї."],f:"Через спеку на Різдво тут часто їдять креветки й пудинг з морозивом замість гарячої вечері."},
-{a:"Україна",o:["Польща","Україна","Чехія","Литва"],h:["На Святвечір тут готують 12 пісних страв.","Головна страва — кутя, а на стіл ставлять дідуха.","Колядка «Щедрик» звідси стала світовим хітом Carol of the Bells."],f:"«Щедрик» Миколи Леонтовича вперше заспівали в Нью-Йорку в 1922 році."}
+// Адреса Apps Script, який записує відповіді в таблицю
+const API = 'https://script.google.com/macros/s/AKfycbxICjxP_uxX9BaSdw4rYlW8Zkkyh9s6TThYl03mAQtY4Wp-ntJT5_Kll08mDOnvH0i9/exec';
+const DRAFT = 'rizdvo-anketa-v1';
+
+// Кроки анкети: [іконка, рубрика, заголовок, опис, питання]
+// питання: {k: ключ, t: текст, h: підказка, type: text|email|area|chips|photo, req: обов'язкове, ph: приклад, opts: варіанти}
+const STEPS = [
+  ['🎅', 'Знайомство', 'Хто ти в цій історії?', 'Нік бачитимуть колеги в грі, а пошта потрібна, щоб ми могли написати тобі, якщо щось уточнимо.', [
+    {k:'nick', t:'Твій нік', h:'Як тебе знають колеги: ім\'я або прізвисько.', type:'text', req:1, ph:'Наприклад, Оля'},
+    {k:'email', t:'Твоя пошта', type:'email', req:1, ph:'name@company.com'},
+  ]],
+  ['👻', 'Дух минулого Різдва', 'Повертаємося в дитинство', 'Ранки, костюми і подарунки під ялинкою.', [
+    {k:'party', t:'Ким ти був(-ла) на новорічному ранку в садочку чи школі?', h:'Зайчик, сніжинка, мушкетер, Баба Яга… Якщо пам\'ятаєш смішну історію, допиши її 🙂', type:'area', req:1},
+    {k:'dreamGift', t:'Про який подарунок ти найбільше мріяв(-ла) в дитинстві? Чи отримав(-ла) його?', type:'area', req:1},
+    {k:'tradition', t:'Яка новорічна традиція є лише у вашій родині?', h:'Наприклад: ліпимо вареники всією родиною або загадуємо бажання на балконі.', type:'area'},
+    {k:'photo', t:'Дитяче новорічне фото', h:'Необов\'язково, але дуже весело: колеги вгадуватимуть, хто це. Фото побачить лише ведуча, а в гру потрапить тільки з твоєї згоди.', type:'photo'},
+  ]],
+  ['🎁', 'Дух теперішнього Різдва', 'Ти і наш 2026 рік', 'Трохи про тебе зараз.', [
+    {k:'year3', t:'Опиши свій 2026 рік трьома словами', type:'text', req:1, ph:'Переїзд, кіт, марафон'},
+    {k:'coffee', t:'Скільки чашок кави чи чаю ти випиваєш за день?', type:'chips', opts:['0, мене живить сонце ☀️','1','2','3','4','5+ ☕☕☕']},
+    {k:'movie', t:'Твій улюблений новорічний фільм', type:'text', ph:'Сам удома, Реальна любов…'},
+    {k:'weirdGift', t:'Найсмішніший чи найдивніший новорічний подарунок, який ти колись отримував(-ла)', type:'area'},
+  ]],
+  ['🔮', 'Дух майбутнього Різдва', 'Мрії і теплі слова', 'Останній крок, і найтепліший.', [
+    {k:'letter', t:'«Дорогий Миколаю, у 2027 році я прошу…»', h:'Допиши свій лист одним-двома реченнями.', type:'area', req:1},
+    {k:'trip', t:'Куди ти мрієш поїхати у 2027 році?', type:'text', ph:'Ісландія, Карпати, Японія…'},
+    {k:'warmTo', t:'Кому з колег ти хочеш сказати теплі слова?', type:'text', req:1, ph:'Ім\'я колеги'},
+    {k:'warmText', t:'Що ти хочеш йому чи їй сказати?', h:'Подяка, побажання чи спогад за 2026 рік. На грі ці слова з\'являться на екрані, а команда вгадуватиме, кому вони. Твоє ім\'я не покажемо.', type:'area', req:1},
+  ]],
 ];
-const app=document.getElementById('app');
-let i=0,score=0,shown=1,timer=null,left=20,done=false;
-// Звук «дзинь» через Web Audio
-let ac;function ding(ok){try{ac=ac||new AudioContext();const n=ac.currentTime;(ok?[880,1320]:[200,150]).forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type=ok?'sine':'square';g.gain.setValueAtTime(.18,n+k*.12);g.gain.exponentialRampToValueAtTime(.001,n+k*.12+.35);o.connect(g).connect(ac.destination);o.start(n+k*.12);o.stop(n+k*.12+.4)})}catch(e){}}
-// Стартовий екран
-function start(){i=0;score=0;app.innerHTML=`<div class="center"><div class="tree">🎄🔎</div><h1>Різдвяний детектив:<br><span>вгадай країну</span></h1><div class="sub">7 країн · 3 підказки · хто вгадає швидше?</div><button class="go" onclick="round()">Почати розслідування</button></div>`}
-// Показ раунду
-function round(){const r=R[i];shown=1;done=false;left=20;
-app.innerHTML=`<div class="top"><span class="badge">Раунд ${i+1} / ${R.length}</span><span class="badge">⭐ ${score}</span></div>
-<div class="bar"><i id="bar"></i></div><div class="hints" id="hints"></div>
-<div class="row"><button class="more" id="more" onclick="more()">Ще підказка</button><span class="pts" id="pts"></span></div>
-<div class="opts">${r.o.map(o=>`<button class="opt" onclick="pick(this,'${o}')">${o}</button>`).join('')}</div><div id="fact"></div>`;
-draw();clearInterval(timer);timer=setInterval(()=>{left-=.2;document.getElementById('bar').style.width=Math.max(0,left/20*100)+'%';if(left<=0){pick(null,'')}},200)}
-function draw(){const r=R[i];document.getElementById('hints').innerHTML=r.h.slice(0,shown).map((h,k)=>`<div class="hint"><b>Підказка ${k+1}.</b> ${h}</div>`).join('');document.getElementById('pts').textContent='Зараз можна взяти: '+(4-shown)+' бал'+(shown==1?'и':shown==2?'и':'');document.getElementById('more').disabled=shown>=3}
-function more(){if(shown<3&&!done){shown++;draw()}}
-// Вибір відповіді
-function pick(btn,o){if(done)return;done=true;clearInterval(timer);const r=R[i],ok=o===r.a;
-document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===r.a)b.classList.add('ok')});
-if(btn&&!ok)btn.classList.add('bad');if(ok){score+=4-shown;confetti()}ding(ok);
-document.querySelector('.top .badge:last-child').textContent='⭐ '+score;document.getElementById('more').disabled=true;
-document.getElementById('fact').innerHTML=`<div class="fact"><span>${ok?'🎉 Так!':'❄️ Це '+r.a+'.'} ${r.f}</span><button class="next" onclick="next()">Далі →</button></div>`}
-function next(){i++;i<R.length?round():finish()}
-// Фінал зі званням
-function finish(){const t=score>=15?'Сам Санта 🎅':score>=8?'Головний ельф 🧝':'Стажер Санти 🦌';confetti();
-app.innerHTML=`<div class="center"><div class="sub">Розслідування закрито! Ваш рахунок</div><div class="big">${score} / 21</div><div class="rank">${t}</div><button class="go" onclick="start()">Грати ще раз</button></div>`}
-// Сніжинки
-const s=document.getElementById('snow'),sx=s.getContext('2d');let fl=[];function rs(){s.width=c.width=innerWidth;s.height=c.height=innerHeight}
-const c=document.getElementById('conf'),cx=c.getContext('2d');rs();addEventListener('resize',rs);
-for(let k=0;k<90;k++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,v:.3+Math.random()*1});
-let cf=[];function confetti(){for(let k=0;k<160;k++)cf.push({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,c:['#ffd66b','#e5383b','#3ddc84','#fff'][k%4],l:120})}
-(function loop(){sx.clearRect(0,0,s.width,s.height);sx.fillStyle='rgba(255,255,255,.8)';fl.forEach(f=>{f.y+=f.v;f.x+=Math.sin(f.y/40)*.4;if(f.y>s.height){f.y=-5;f.x=Math.random()*s.width}sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()});
-cx.clearRect(0,0,c.width,c.height);cf=cf.filter(p=>p.l-->0);cf.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,8,12)});requestAnimationFrame(loop)})();
-start();
-</script></body></html>
+
+let step = -1, data = {}, photo = null;
+try { data = JSON.parse(localStorage.getItem(DRAFT) || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem(DRAFT, JSON.stringify(data)); } catch (e) {} };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app = document.getElementById('app');
+
+// Кружечки-кроки вгорі
+function dots() {
+  document.getElementById('dots').innerHTML = STEPS.map((s, i) =>
+    `<div class="dot ${i === step ? 'on' : i < step ? 'past' : ''}" title="${s[1]}">${s[0]}</div>`).join('');
+}
+
+// Перший екран
+function intro() {
+  step = -1; dots();
+  app.innerHTML = `<section class="card">
+    <span class="tag">Новорічна гра · анкета</span>
+    <h1>Різдвяна історія<br><em>нашої команди</em> 🎄</h1>
+    <p class="lead">Скоро на нас чекає новорічна гра, і <b>головні герої в ній — ми самі</b>. Три духи Різдва проведуть нас від ранків у садочку до мрій на 2027 рік.<br><br>
+    Відповідай чесно й з гумором: з твоїх відповідей ми складемо питання, а колеги вгадуватимуть, про кого вони.</p>
+    <div class="facts"><span class="fact">⏱ 5–7 хвилин</span><span class="fact">🔒 відповіді бачить лише ведуча</span><span class="fact">✨ 4 короткі кроки</span></div>
+    <button class="btn" onclick="go(0)">Почати історію ✨</button>
+  </section>`;
+}
+
+// Екран кроку з питаннями
+function render() {
+  dots();
+  const [ico, tag, title, lead, qs] = STEPS[step];
+  app.innerHTML = `<section class="card">
+    <span class="tag">${ico} ${tag} · ${step + 1}/${STEPS.length}</span>
+    <h2>${title}</h2><p class="lead">${lead}</p>
+    ${qs.map(q => `<div class="q"><label for="f_${q.k}">${esc(q.t)}${q.req ? ' <i>*</i>' : ''}</label>
+      ${q.h ? `<div class="hint">${esc(q.h)}</div>` : ''}${field(q)}</div>`).join('')}
+    <div class="nav"><button class="ghost" onclick="go(${step - 1})">← Назад</button>
+      <button class="btn" id="next" onclick="next()">${step === STEPS.length - 1 ? 'Надіслати 🎁' : 'Далі →'}</button></div>
+    <div class="err" id="err"></div>
+  </section>`;
+  qs.forEach(q => {
+    const el = document.getElementById('f_' + q.k);
+    if (el && el.tagName !== 'DIV') el.addEventListener('input', () => { data[q.k] = el.value; el.classList.remove('bad'); save(); });
+  });
+  if (photo) showPhoto(photo);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function field(q) {
+  const v = esc(data[q.k]);
+  if (q.type === 'area') return `<textarea id="f_${q.k}" placeholder="${esc(q.ph || '')}">${v}</textarea>`;
+  if (q.type === 'chips') return `<div class="chips" id="f_${q.k}">${q.opts.map(o =>
+    `<button type="button" class="chip ${data[q.k] === o ? 'on' : ''}" onclick="pick('${q.k}',this)">${esc(o)}</button>`).join('')}</div>`;
+  if (q.type === 'photo') return `<div class="drop" id="f_${q.k}" onclick="document.getElementById('file').click()">
+    <div class="ico" id="pico">📸</div><img id="pimg" alt=""><span id="ptxt">Натисни, щоб додати фото<br>JPG або PNG</span></div>
+    <input type="file" id="file" accept="image/*" class="hide" onchange="loadPhoto(this.files[0])">`;
+  return `<input type="${q.type}" id="f_${q.k}" value="${v}" placeholder="${esc(q.ph || '')}" autocomplete="${q.type === 'email' ? 'email' : 'off'}">`;
+}
+
+function pick(k, el) {
+  data[k] = el.textContent; save();
+  el.parentNode.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === el));
+}
+
+// Фото зменшуємо в браузері, щоб швидко надіслати
+function loadPhoto(file) {
+  if (!file) return;
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    photo = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(url); showPhoto(photo);
+  };
+  img.src = url;
+}
+function showPhoto(src) {
+  const i = document.getElementById('pimg'); if (!i) return;
+  i.src = src; i.style.display = 'block'; document.getElementById('pico').style.display = 'none';
+  document.getElementById('ptxt').innerHTML = 'Фото додано ✓<br>Натисни, щоб замінити';
+}
+
+function check() {
+  let ok = true;
+  STEPS[step][4].forEach(q => {
+    const v = String(data[q.k] || '').trim(), el = document.getElementById('f_' + q.k);
+    const bad = (q.req && !v) || (q.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    if (bad) { ok = false; el && el.classList.add('bad'); }
+  });
+  document.getElementById('err').textContent = ok ? '' : 'Заповни, будь ласка, поля із зірочкою ✨';
+  return ok;
+}
+
+function go(i) { if (i < 0) return intro(); step = i; render(); }
+function next() { if (!check()) return; step < STEPS.length - 1 ? go(step + 1) : send(); }
+
+// Надсилання відповідей у таблицю
+async function send() {
+  const b = document.getElementById('next'), err = document.getElementById('err');
+  b.disabled = true; b.textContent = 'Надсилаємо…'; err.textContent = '';
+  try {
+    const r = await fetch(API, {method: 'POST', body: JSON.stringify({...data, photoData: photo || ''})});
+    const j = await r.json();
+    if (j.error) throw new Error(j.error);
+    try { localStorage.removeItem(DRAFT); } catch (e) {}
+    finish(j.result === 'updated');
+  } catch (e) {
+    b.disabled = false; b.textContent = 'Надіслати ще раз 🎁';
+    err.textContent = 'Не вдалося надіслати: ' + (e.message || 'перевір інтернет') + '. Спробуй ще раз.';
+  }
+}
+
+function finish(updated) {
+  step = STEPS.length; dots();
+  app.innerHTML = `<section class="card done">
+    <div class="big">🎁</div><span class="tag">Готово</span>
+    <h1>Дякуємо, <em>${esc(data.nick)}</em>!</h1>
+    <p class="lead">${updated ? 'Ми оновили твої відповіді.' : 'Твоя частинка різдвяної історії вже в нас.'}<br>До зустрічі на грі, буде весело, обіцяємо ✨</p>
+  </section>`;
+}
+
+// Сніг
+(() => {
+  const c = document.getElementById('snow'), x = c.getContext('2d'); let W, H, f = [];
+  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 90; i++) f.push({x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6, s: Math.random() * .6 + .25, d: Math.random() * 6});
+  (function tick() {
+    x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.75)';
+    f.forEach(p => { p.y += p.s; p.d += .01; p.x += Math.sin(p.d) * .3; if (p.y > H) { p.y = -4; p.x = Math.random() * W; }
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); });
+    requestAnimationFrame(tick);
+  })();
+})();
+
+intro();
+</script>
+</body>
+</html>
